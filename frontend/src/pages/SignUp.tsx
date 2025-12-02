@@ -33,8 +33,9 @@ export const SignUp: React.FC = () => {
     },
   });
 
-  const { mutate, isLoading, error, isSuccess } = useRegisterUser();
+  const { mutate, isLoading, isSuccess } = useRegisterUser();
   const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const password = watch("password");
 
@@ -43,6 +44,7 @@ export const SignUp: React.FC = () => {
       return;
     }
 
+    setErrorMessage("");
     mutate(
       { email: data.email, password: data.password },
       {
@@ -52,6 +54,13 @@ export const SignUp: React.FC = () => {
           );
           reset();
           setTimeout(() => setSuccessMessage(""), 5000);
+        },
+        onError: (err: any) => {
+          setErrorMessage(
+            err?.response?.data?.message ||
+              err?.message ||
+              "Registration failed"
+          );
         },
       }
     );
@@ -70,9 +79,9 @@ export const SignUp: React.FC = () => {
           </Alert>
         )}
 
-        {error && (
+        {errorMessage && (
           <Alert severity="error" sx={{ mb: 2 }}>
-            {error instanceof Error ? error.message : "Registration failed"}
+            {errorMessage}
           </Alert>
         )}
 

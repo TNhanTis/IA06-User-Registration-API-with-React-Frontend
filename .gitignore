@@ -12,6 +12,9 @@ build/
 .env.local
 .env.*.local
 
+# Vercel
+.vercel
+
 # IDE
 .vscode/
 .idea/

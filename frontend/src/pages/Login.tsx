@@ -10,6 +10,7 @@ import {
   Alert,
   CircularProgress,
 } from "@mui/material";
+import { useLoginUser } from "../hooks/useLoginUser";
 
 interface LoginFormInputs {
   email: string;
@@ -29,21 +30,18 @@ export const Login: React.FC = () => {
     },
   });
 
-  const [isLoading, setIsLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
-  const [error, setError] = useState("");
+  const loginMutation = useLoginUser();
 
   const onSubmit = (data: LoginFormInputs) => {
-    setIsLoading(true);
-    setError("");
-
-    // Simulate login
-    setTimeout(() => {
-      setSuccessMessage(`Login successful! Welcome, ${data.email}`);
-      reset();
-      setIsLoading(false);
-      setTimeout(() => setSuccessMessage(""), 3000);
-    }, 1000);
+    setSuccessMessage("");
+    loginMutation.mutate(data, {
+      onSuccess: (response) => {
+        setSuccessMessage(`Login successful! Welcome, ${response.user.email}`);
+        reset();
+        setTimeout(() => setSuccessMessage(""), 3000);
+      },
+    });
   };
 
   return (
@@ -59,9 +57,10 @@ export const Login: React.FC = () => {
           </Alert>
         )}
 
-        {error && (
+        {loginMutation.error && (
           <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
+            {(loginMutation.error as any)?.response?.data?.message ||
+              "Invalid email or password"}
           </Alert>
         )}
 
@@ -105,9 +104,9 @@ export const Login: React.FC = () => {
             fullWidth
             variant="contained"
             sx={{ mt: 3, mb: 2 }}
-            disabled={isLoading}
+            disabled={loginMutation.isLoading}
           >
-            {isLoading ? <CircularProgress size={24} /> : "Login"}
+            {loginMutation.isLoading ? <CircularProgress size={24} /> : "Login"}
           </Button>
 
           <Typography variant="body2" align="center" sx={{ mt: 2 }}>

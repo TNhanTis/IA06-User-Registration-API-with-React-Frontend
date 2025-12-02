@@ -192,14 +192,40 @@ MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/user-registratio
 
 ## 🚀 Deployment
 
-**Build for production:**
+### Deploy to Vercel (Recommended)
+
+**Quick Deploy:**
+
+1. Install Vercel CLI: `npm i -g vercel`
+2. Deploy backend: `cd backend && vercel`
+3. Add environment variables on Vercel Dashboard:
+   - `MONGODB_URI` (your MongoDB Atlas connection string)
+   - `PORT=3001`
+   - `NODE_ENV=production`
+4. Update `frontend/.env.production` with backend URL
+5. Deploy frontend: `cd frontend && vercel`
+
+**Detailed instructions:** See [DEPLOY.md](DEPLOY.md)
+
+### Manual Build for Production:
+
+**Backend:**
 
 ```bash
-cd backend && npm run build
-cd ../frontend && npm run build
+cd backend
+npm run build
+npm run start:prod
 ```
 
-Deploy `backend/dist` and `frontend/build` to your hosting
+**Frontend:**
+
+```bash
+cd frontend
+npm run build
+# Serve the build folder
+```
+
+Deploy `backend/dist` and `frontend/build` to your hosting platform.
 
 ## 📖 Technology Stack
 
